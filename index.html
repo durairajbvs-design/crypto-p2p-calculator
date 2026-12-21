@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto P2P Profit, Fee & Net Calculator (INR / USD)</title>
+  <meta name="description" content="Free online Crypto P2P profit, fee, TDS, and net take-home calculator for India & global traders. Instant break-even calculation." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      height: fit-content;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .results {
+      margin-top: 22px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.95rem;
+    }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row.total {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding-top: 12px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Crypto P2P Profit & Fee Calculator</h1>
+    <p class="subtitle">Calculate net profit, trading fees, TDS buffer & break-even instantly.</p>
+
+    <div class="grid">
+      <div class="full">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="₹">INR (₹)</option>
+          <option value="$">USD ($)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="buyAmount">Buy Amount (Total Invested)</label>
+        <input type="number" id="buyAmount" value="10000" min="0" step="any" />
+      </div>
+
+      <div>
+        <label for="sellAmount">Sell Amount (Gross Exit)</label>
+        <input type="number" id="sellAmount" value="10800" min="0" step="any" />
+      </div>
+
+      <div>
+        <label for="buyFee">Buy / P2P Fee (%)</label>
+        <input type="number" id="buyFee" value="0.2" min="0" step="0.01" />
+      </div>
+
+      <div>
+        <label for="sellFee">Sell / P2P Fee (%)</label>
+        <input type="number" id="sellFee" value="0.2" min="0" step="0.01" />
+      </div>
+
+      <div class="full">
+        <label for="taxRate">Optional Tax / TDS Buffer (% on Profit or Sell)</label>
+        <input type="number" id="taxRate" value="1" min="0" step="0.1" />
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="row">
+        <span>Gross Profit / Loss</span>
+        <span id="grossOut">₹0.00</span>
+      </div>
+      <div class="row">
+        <span>Total Platform / P2P Fees</span>
+        <span id="feeOut">₹0.00</span>
+      </div>
+      <div class="row">
+        <span>Estimated TDS / Tax Buffer</span>
+        <span id="taxOut">₹0.00</span>
+      </div>
+      <div class="row">
+        <span>Break-even Sell Amount</span>
+        <span id="breakevenOut">₹0.00</span>
+      </div>
+      <div class="row total">
+        <span>Net Profit / Loss</span>
+        <span id="netOut">₹0.00</span>
+      </div>
+    </div>
+
+    <p class="note">
+      <strong>Disclaimer:</strong> This calculator is for educational estimation only and does not constitute financial or tax advice. Always verify current local tax rules and platform fee schedules before trading.
+    </p>
+  </div>
+
+  <script>
+    const ids = ['currency', 'buyAmount', 'sellAmount', 'buyFee', 'sellFee', 'taxRate'];
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calculate));
+
+    function fmt(symbol, num) {
+      const sign = num < 0 ? '-' : '';
+      return `${sign}${symbol}${Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function calculate() {
+      const sym = document.getElementById('currency').value;
+      const buy = parseFloat(document.getElementById('buyAmount').value) || 0;
+      const sell = parseFloat(document.getElementById('sellAmount').value) || 0;
+      const bFeePct = parseFloat(document.getElementById('buyFee').value) || 0;
+      const sFeePct = parseFloat(document.getElementById('sellFee').value) || 0;
+      const taxPct = parseFloat(document.getElementById('taxRate').value) || 0;
+
+      const gross = sell - buy;
+      const buyFeeAmt = buy * (bFeePct / 100);
+      const sellFeeAmt = sell * (sFeePct / 100);
+      const totalFees = buyFeeAmt + sellFeeAmt;
+      const taxAmt = sell * (taxPct / 100);
+      const net = gross - totalFees - taxAmt;
+
+      const denom = 1 - (sFeePct / 100) - (taxPct / 100);
+      const breakEven = denom > 0 ? (buy + buyFeeAmt) / denom : 0;
+
+      const grossEl = document.getElementById('grossOut');
+      grossEl.textContent = fmt(sym, gross);
+      grossEl.className = gross >= 0 ? 'pos' : 'neg';
+
+      document.getElementById('feeOut').textContent = fmt(sym, totalFees);
+      document.getElementById('taxOut').textContent = fmt(sym, taxAmt);
+      document.getElementById('breakevenOut').textContent = fmt(sym, breakEven);
+
+      const netEl = document.getElementById('netOut');
+      netEl.textContent = fmt(sym, net);
+      netEl.className = net >= 0 ? 'pos' : 'neg';
+    }
+
+    calculate();
+  </script>
+</body>
+</html>
