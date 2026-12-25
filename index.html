@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P2P EDGE — Profit & Risk Toolkit</title>
+<title>Money & Business Toolkit | P2P EDGE</title>
 <meta name="google-site-verification" content="HLDF7L8vBR-tJ3WlnK0wvo8RJC5mzqbjX8Dgvw-mpLo">
-<meta name="description" content="Free Crypto P2P profit, fee, break-even, tax-buffer and trade journal toolkit for INR and USD traders.">
+<meta name="description" content="Free P2P trading, business finance, e-commerce, personal finance and investment calculators.">
 <meta name="theme-color" content="#080d18">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLKVK7SKWN"></script>
 <script>
@@ -32,21 +32,35 @@ details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;backgr
 <body>
 <div class="shell">
 <header class="top">
- <div class="brand"><div class="logo">PE</div><div><strong>P2P EDGE</strong><small>PROFIT & RISK TOOLKIT</small></div></div>
+ <div class="brand"><div class="logo">PE</div><div><strong>MONEY & BUSINESS TOOLS</strong><small>P2P EDGE · FINANCE · BUSINESS</small></div></div>
  <span class="pill">FREE TOOL · NO LOGIN</span>
 </header>
 <nav aria-label="Main navigation">
-<a href="#calculator">Calculator</a><a href="#tools">Tools</a><a href="#history">History</a><a href="#tax">Tax guide</a><a href="#safety">Safety</a><a href="#store">Store</a><a href="#support-us">Support</a><a href="#faq">FAQ</a><a href="#policies">Policies</a>
+<a href="#categories">Categories</a><a href="#calculator">P2P Trading</a><a href="#tools">Trading Tools</a><a href="#business-tools">Business & Finance</a><a href="#history">History</a><a href="#about">About</a><a href="#feedback">Feedback</a><a href="#faq">FAQ</a>
 </nav>
 <section class="hero">
- <div class="eyebrow">Trade smarter. Calculate first.</div>
- <h1>Know your numbers<br><span style="color:var(--cyan)">before you trade.</span></h1>
- <p>Estimate P2P profit, fees, break-even and cash-flow buffers. Keep a private trade journal on this device. No live prices, trade signals or exchange connection.</p>
- <div class="hero-actions"><a class="btn" href="#calculator" style="text-decoration:none">Open calculator</a><a class="btn secondary" href="#tools" style="text-decoration:none">Explore tools</a></div>
+ <div class="eyebrow">One place for money & business calculations</div>
+ <h1>Calculate smarter.<br><span style="color:var(--cyan)">Make informed decisions.</span></h1>
+ <p>Explore separate tools for P2P trading, crypto, e-commerce, business finance, personal finance and investing. Calculations run in your browser; no account required.</p>
+ <div class="hero-actions"><a class="btn" href="#categories" style="text-decoration:none">Explore categories</a><a class="btn secondary" href="#calculator" style="text-decoration:none">Open P2P calculator</a></div>
 </section>
 <div class="stats">
  <div class="stat"><small>CALCULATIONS</small><b>Instant</b></div><div class="stat"><small>DATA STORAGE</small><b>On device</b></div><div class="stat"><small>SUPPORTED</small><b>INR / USD</b></div>
 </div>
+
+<section class="section" id="categories">
+ <div class="section-head"><div><h2>Explore calculator categories</h2><p>Choose the subject you need. Each category has its own tools and explanations.</p></div></div>
+ <div class="toolgrid">
+  <a class="tool" href="#calculator" style="text-decoration:none;color:inherit"><h3>₿ P2P Trading</h3><p class="tiny">Profit/loss, fees, break-even, journal and trade safety.</p><b>Open P2P tools →</b></a>
+  <a class="tool" href="#tools" style="text-decoration:none;color:inherit"><h3>Crypto Tools</h3><p class="tiny">Weighted average, target sell, fee comparison and percentage.</p><b>Open trading tools →</b></a>
+  <a class="tool" href="#business-tools" style="text-decoration:none;color:inherit"><h3>E-commerce & Selling</h3><p class="tiny">Selling price, marketplace fee and product profit estimates.</p><b>Open selling tools →</b></a>
+  <a class="tool" href="#business-tools" style="text-decoration:none;color:inherit"><h3>Business Finance</h3><p class="tiny">Revenue, cost, profit margin and markup calculations.</p><b>Open business tools →</b></a>
+  <a class="tool" href="#business-tools" style="text-decoration:none;color:inherit"><h3>Personal Finance</h3><p class="tiny">Loan EMI and repayment estimates.</p><b>Open finance tools →</b></a>
+  <a class="tool" href="#business-tools" style="text-decoration:none;color:inherit"><h3>Investment</h3><p class="tiny">SIP future-value illustration and return estimates.</p><b>Open investment tools →</b></a>
+  <div class="tool"><h3>Salary & Tax</h3><p class="tiny">Planned category. We will add reviewed, country-specific calculators after validating the rules.</p><span class="pill">Planned</span></div>
+  <div class="tool"><h3>Creator & Freelance</h3><p class="tiny">Planned tools for service pricing, project costs and creator revenue estimates.</p><span class="pill">Planned</span></div>
+ </div>
+</section>
 
 <section class="section" id="calculator">
  <div class="section-head"><div><h2>01 / P2P profit calculator</h2><p>Calculate estimated net result, fee impact and break-even sell value.</p></div></div>
@@ -84,6 +98,16 @@ details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;backgr
   <div class="tool"><h3>Target sell amount</h3><div class="field"><label>Desired net profit</label><input id="targetProfit" type="number" value="500"></div><div class="field"><label>Buy cost</label><input id="targetBuy" type="number" value="10000"></div><div class="field"><label>Total sell fee (%)</label><input id="targetFee" type="number" value="0.2"></div><button class="btn small" id="targetCalc">Find target</button><div class="output" id="targetOut">Required sell amount: —</div></div>
   <div class="tool"><h3>Fee comparison</h3><div class="field"><label>Trade amount</label><input id="feeAmount" type="number" value="10000"></div><div class="field"><label>Fee A (%)</label><input id="feeA" type="number" value="0.1"></div><div class="field"><label>Fee B (%)</label><input id="feeB" type="number" value="0.25"></div><button class="btn small" id="feeCalc">Compare fees</button><div class="output" id="feeOutTool">Difference: —</div></div>
   <div class="tool"><h3>Quick percentage</h3><div class="field"><label>Amount</label><input id="pctAmount" type="number" value="10000"></div><div class="field"><label>Percentage (%)</label><input id="pctRate" type="number" value="1"></div><button class="btn small" id="pctCalc">Calculate</button><div class="output" id="pctOut">Value: —</div></div>
+ </div>
+</section>
+
+<section class="section" id="business-tools">
+ <div class="section-head"><div><h2>Business, selling & personal finance calculators</h2><p>Basic estimates. Enter your own fees, rates and costs; actual platform charges and financial terms may differ.</p></div></div>
+ <div class="toolgrid">
+  <div class="tool"><h3>Product selling profit</h3><div class="field"><label for="sellCost">Product cost</label><input id="sellCost" type="number" value="500"></div><div class="field"><label for="sellPrice">Selling price</label><input id="sellPrice" type="number" value="899"></div><div class="field"><label for="sellFees">Other fees / shipping</label><input id="sellFees" type="number" value="100"></div><button class="btn small" id="sellProfitCalc">Calculate profit</button><div class="output" id="sellProfitOut">Estimated profit: —</div></div>
+  <div class="tool"><h3>Profit margin & markup</h3><div class="field"><label for="marginCost">Total cost</label><input id="marginCost" type="number" value="500"></div><div class="field"><label for="marginRevenue">Selling revenue</label><input id="marginRevenue" type="number" value="800"></div><button class="btn small" id="marginCalc">Calculate margin</button><div class="output" id="marginOut">Margin: —</div></div>
+  <div class="tool"><h3>Loan EMI estimate</h3><div class="field"><label for="emiPrincipal">Loan amount</label><input id="emiPrincipal" type="number" value="100000"></div><div class="field"><label for="emiRate">Annual interest (%)</label><input id="emiRate" type="number" value="12"></div><div class="field"><label for="emiMonths">Months</label><input id="emiMonths" type="number" value="12"></div><button class="btn small" id="emiCalc">Calculate EMI</button><div class="output" id="emiOut">Monthly EMI: —</div></div>
+  <div class="tool"><h3>SIP future-value illustration</h3><div class="field"><label for="sipMonthly">Monthly investment</label><input id="sipMonthly" type="number" value="1000"></div><div class="field"><label for="sipRate">Assumed annual return (%)</label><input id="sipRate" type="number" value="12"></div><div class="field"><label for="sipYears">Years</label><input id="sipYears" type="number" value="10"></div><button class="btn small" id="sipCalc">Estimate future value</button><div class="output" id="sipOut">Estimated value: —</div><p class="tiny">Illustration only; returns are not guaranteed.</p></div>
  </div>
 </section>
 
@@ -138,25 +162,17 @@ details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;backgr
  </div>
 </section>
 
-<section class="section" id="store">
- <div class="section-head"><div><h2>07 / P2P EDGE Store</h2><p>Optional digital products. The calculator and core free tools remain free.</p></div></div>
- <div class="grid">
-  <div class="card"><div class="eyebrow">Starter product</div><h3 style="margin:6px 0">P2P Excel Tracker — Basic</h3><p class="muted" style="font-size:13px">Record trades, fees, estimated P/L and break-even in a spreadsheet.</p><p><b style="font-size:24px">₹99</b> <span class="tiny">one-time</span></p><a class="btn order-product" data-product="P2P Excel Tracker Basic" data-price="99" href="https://wa.me/919750765624?text=Hi%2C%20I%20want%20to%20order%20P2P%20Excel%20Tracker%20Basic%20for%20Rs%2099." target="_blank" rel="noopener">Order via WhatsApp</a></div>
-  <div class="card"><div class="eyebrow">Best for regular users</div><h3 style="margin:6px 0">P2P Excel Tracker — Pro</h3><p class="muted" style="font-size:13px">Tracker plus setup guidance and a walkthrough of the summary sheet. Confirm current delivery contents before paying.</p><p><b style="font-size:24px">₹199</b> <span class="tiny">one-time</span></p><a class="btn order-product" data-product="P2P Excel Tracker Pro" data-price="199" href="https://wa.me/919750765624?text=Hi%2C%20I%20want%20to%20order%20P2P%20Excel%20Tracker%20Pro%20for%20Rs%20199." target="_blank" rel="noopener">Order via WhatsApp</a></div>
-  <div class="card"><div class="eyebrow">Digital guide</div><h3 style="margin:6px 0">P2P Beginner Record-Keeping Guide</h3><p class="muted" style="font-size:13px">A practical guide to recording completed trades, tracking fees and keeping evidence organised. Educational only.</p><p><b style="font-size:24px">₹49</b> <span class="tiny">one-time</span></p><a class="btn order-product" data-product="P2P Beginner Record-Keeping Guide" data-price="49" href="https://wa.me/919750765624?text=Hi%2C%20I%20want%20to%20order%20the%20P2P%20Beginner%20Record-Keeping%20Guide%20for%20Rs%2049." target="_blank" rel="noopener">Enquire via WhatsApp</a></div>
-  <div class="card"><div class="eyebrow">Coming next</div><h3 style="margin:6px 0">P2P EDGE Premium</h3><p class="muted" style="font-size:13px">Planned: deeper analytics, multi-currency reports, export templates and expanded journal tools.</p><p><b style="font-size:24px">Waitlist open</b></p><a class="btn secondary" href="https://wa.me/919750765624?text=Hi%2C%20please%20add%20me%20to%20the%20P2P%20EDGE%20Premium%20waitlist." target="_blank" rel="noopener">Join free waitlist</a><p class="tiny">Premium access is not yet sold or activated on this static website.</p></div>
- </div>
- <div class="notice" style="margin-top:12px">Order process: message us on WhatsApp → confirm the exact product, price and delivery time → receive payment instructions → pay only after confirming the payee → send the payment reference → receive the digital file. No automatic payment verification is available on this website yet.</div>
+<section class="section" id="services">
+ <div class="card"><div class="eyebrow">For active traders</div><h2>P2P Excel Tracker</h2><p class="muted" style="font-size:13px">Need a spreadsheet to organise transactions and profit? Ask about the optional tracker.</p><p><b>Starting at ₹99</b></p><a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/919750765624?text=Hi%2C%20I%20want%20the%20P2P%20Excel%20Tracker" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>
 </section>
 
-<section class="section" id="policies">
- <div class="section-head"><div><h2>08 / Store policies</h2><p>Please read before placing a paid order.</p></div></div>
- <details><summary>Orders and payment</summary><p>All digital product orders are currently handled manually through WhatsApp. Confirm the product name, final price, delivery format and expected delivery time in writing before paying. Pay only to the payee and UPI ID confirmed in the order chat. The website does not verify payments automatically; an order is accepted only after manual confirmation.</p></details>
- <details><summary>Digital delivery</summary><p>Digital products are delivered through WhatsApp or another mutually agreed digital channel after payment is manually verified. Delivery timing will be confirmed before payment. Contact us if a file link is inaccessible or the delivered file is corrupted.</p></details>
- <details><summary>Cancellation and refund policy</summary><p>Before payment, you may cancel an enquiry at any time. If payment is made but the digital product has not been delivered, contact us to request cancellation and a refund. If the file is defective, incomplete or materially different from the confirmed description, contact us within 7 days so we can correct it or arrange an appropriate refund. Once a correctly described digital file has been delivered and accessed, change-of-mind refunds may not be available, subject to applicable consumer law. Nothing here limits statutory consumer rights.</p></details>
- <details><summary>Privacy policy</summary><p>Calculator inputs are processed in your browser. Trade journal entries are stored in local browser storage on your device; they are not uploaded by this tool. Google Analytics is used for website usage measurement and may collect usage/device information under Google's policies. WhatsApp enquiries are handled by WhatsApp and may include the details you choose to send. Do not send passwords, exchange login details, seed phrases, OTPs or sensitive financial credentials. Contact us to request deletion of enquiry information held in our WhatsApp account, subject to legal record-keeping requirements.</p></details>
- <details><summary>Terms and disclaimer</summary><p>P2P EDGE provides educational calculators and record-keeping products only. It is not an exchange, broker, payment intermediary, tax adviser or investment adviser. We do not provide trading signals, guarantee profits or assess counterparties. You are responsible for checking platform rules, transaction details, tax treatment and applicable laws. Product descriptions and prices are confirmed in the WhatsApp order conversation before payment. We may update product features and prices prospectively.</p></details>
- <p class="tiny">Seller/contact: P2P EDGE · WhatsApp <a href="https://wa.me/919750765624" target="_blank" rel="noopener">+91 97507 65624</a> · UPI payments only after order confirmation.</p>
+<section class="section" id="about">
+ <div class="section-head"><div><h2>About the developer</h2><p>Independent project and product information.</p></div></div>
+ <div class="card"><h3 style="margin-top:0">Durairaj</h3><p class="muted" style="font-size:13px">Engineering graduate in Petrochemical Engineering and independent innovator based in India. Interested in building practical digital tools across finance, business, technology and creative services.</p><p class="tiny">Current project: P2P EDGE — an independent educational calculator and record-keeping toolkit. This profile describes the developer; it is not a Wikipedia biography or a claim of external endorsement.</p><p><a href="https://wa.me/919750765624" target="_blank" rel="noopener">Contact the developer on WhatsApp</a></p></div>
+</section>
+<section class="section" id="feedback">
+ <div class="section-head"><div><h2>Feedback & feature requests</h2><p>Send a genuine suggestion, issue report or review.</p></div></div>
+ <div class="card"><div class="field"><label for="feedbackType">Feedback type</label><select id="feedbackType"><option>General feedback</option><option>Bug report</option><option>Feature request</option><option>Product review</option></select></div><div class="field"><label for="feedbackText">Your message</label><textarea id="feedbackText" rows="4" placeholder="Tell us what worked or what should improve"></textarea></div><button class="btn" id="sendFeedback">Send feedback on WhatsApp</button><p class="tiny">This opens WhatsApp with your message. Public review publishing and secure feedback storage require a backend; this static website does not claim to store or verify reviews.</p></div>
 </section>
 
 <section class="section" id="faq">
@@ -169,19 +185,18 @@ details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;backgr
 </section>
 
 <footer class="footer">
- <p><b>P2P EDGE</b> · Free Profit & Risk Toolkit</p>
+ <p><b>P2P EDGE</b> · Part of this independent Money & Business Toolkit</p>
  <p>About: Independent educational calculator for estimating P2P trade outcomes.</p>
  <p>Privacy: Calculation inputs stay in your browser. Trade journal data is stored locally on this device. Google Analytics may collect website usage data according to Google's policies.</p>
  <p>Disclaimer: Educational estimates only; not financial, legal or tax advice. Verify platform fees, tax rules and payment receipt independently before trading.</p>
- <p>Contact: <a href="https://wa.me/919750765624" target="_blank" rel="noopener">WhatsApp</a> · <a href="#policies">Store policies</a></p>
- <p>© <span id="year"></span> P2P EDGE</p>
+ <p>Contact: <a href="https://wa.me/919750765624" target="_blank" rel="noopener">WhatsApp</a></p>
+ <p>© <span id="year"></span> P2P EDGE · Independent tools</p>
 </footer>
 </div>
 
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-// Start every fresh page visit in INR; users can switch to USD for that session.
 const number=id=>{const n=Number($(id).value);return Number.isFinite(n)?n:0};
 const money=(symbol,n)=>{const sign=n<0?'-':'';return sign+symbol+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})};
 let latest={};
@@ -230,8 +245,12 @@ document.querySelectorAll('#supportPresets button').forEach(btn=>btn.addEventLis
 $('customSupportAmount').addEventListener('input',()=>{document.querySelectorAll('#supportPresets button').forEach(b=>b.classList.remove('active'))});
 $('upiSupportBtn').addEventListener('click',()=>{const raw=$('customSupportAmount').value.trim(),amount=raw===''?selectedSupportAmount:Number(raw);if(!Number.isFinite(amount)||amount<1||amount>100000){$('supportMessage').textContent='Enter a valid amount from ₹1 to ₹100000.';return}const params=new URLSearchParams({pa:'durairaj0129-1@okicici',pn:'Durairaj',am:amount.toFixed(2),cu:'INR',tn:'Support P2P EDGE'});$('supportMessage').textContent='Opening your UPI app. Complete payment only after checking the payee and amount.';window.location.href='upi://pay?'+params.toString()});
 $('copyUpi').onclick=async()=>{try{await navigator.clipboard.writeText('durairaj0129-1@okicici');$('supportMessage').textContent='UPI ID copied.'}catch(e){prompt('Copy UPI ID','durairaj0129-1@okicici')}};
-document.querySelectorAll('.order-product').forEach(a=>a.addEventListener('click',()=>{if(typeof gtag==='function')gtag('event','product_enquiry',{product_name:a.dataset.product,price_inr:Number(a.dataset.price)});}));
-$('currency').value='₹';$('year').textContent=new Date().getFullYear();calculate();renderHistory();
+$('sellProfitCalc').onclick=()=>{const cost=Math.max(0,number('sellCost')),price=Math.max(0,number('sellPrice')),fees=Math.max(0,number('sellFees')),profit=price-cost-fees,margin=price>0?profit/price*100:0;$('sellProfitOut').textContent='Estimated profit: '+money('₹',profit)+' · Margin: '+margin.toFixed(2)+'%'};
+$('marginCalc').onclick=()=>{const cost=Math.max(0,number('marginCost')),revenue=Math.max(0,number('marginRevenue')),profit=revenue-cost,margin=revenue>0?profit/revenue*100:0,markup=cost>0?profit/cost*100:0;$('marginOut').textContent='Profit: '+money('₹',profit)+' · Margin: '+margin.toFixed(2)+'% · Markup: '+markup.toFixed(2)+'%'};
+$('emiCalc').onclick=()=>{const p=Math.max(0,number('emiPrincipal')),r=Math.max(0,number('emiRate'))/1200,n=Math.max(0,Math.floor(number('emiMonths')));const emi=n>0?(r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)):NaN;$('emiOut').textContent='Monthly EMI: '+(Number.isFinite(emi)?money('₹',emi):'Enter a valid month count')};
+$('sipCalc').onclick=()=>{const p=Math.max(0,number('sipMonthly')),r=Math.max(0,number('sipRate'))/1200,n=Math.max(0,Math.floor(number('sipYears')*12));const fv=n>0?(r===0?p*n:p*(Math.pow(1+r,n)-1)/r*(1+r)):NaN;$('sipOut').textContent='Estimated value: '+(Number.isFinite(fv)?money('₹',fv):'Enter a valid duration')};
+$('sendFeedback').onclick=()=>{const msg=$('feedbackText').value.trim();if(!msg){alert('Please enter your feedback first.');return}const body='Feedback type: '+$('feedbackType').value+'\nMessage: '+msg;window.open('https://wa.me/919750765624?text='+encodeURIComponent('Hello, P2P EDGE feedback\n'+body),'_blank','noopener')};
+$('year').textContent=new Date().getFullYear();calculate();renderHistory();
 </script>
 </body>
 </html>
